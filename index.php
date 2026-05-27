@@ -1,5 +1,5 @@
 <?php
-session_start(); // La sesión debe iniciarse AL PRINCIPIO
+session_start(); // La sesión debe iniciarse AL PRINCIPIO 
 
 require_once __DIR__ . '/config/db.php';
 $conn = getDBConnection();
