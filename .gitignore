@@ -1,0 +1,29 @@
+# Credenciales y configuración sensible
+config/db.php
+configDB_bienes.txt
+.env
+*.pem
+*.key
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Backups y comprimidos
+*.zip
+*.tar.gz
+*.rar
+bienes_v3/
+
+# Uploads generados
+uploads/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+error_log

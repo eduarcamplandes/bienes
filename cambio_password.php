@@ -2,17 +2,8 @@
 session_start();
 
 // 1. Configuración de conexión
-$servername = "localhost";
-$username = "root";
-$password = "123456";
-$database = "bienes_plandes2a";
-
-$conn = new mysqli($servername, $username, $password, $database);
-
-// Verificar conexión
-if ($conn->connect_error) {
-    die("Conexión Fallida: " . $conn->connect_error);
-}
+require_once __DIR__ . '/config/db.php';
+$conn = getDBConnection();
 
 // 2. Verificar que el usuario esté logueado
 if (!isset($_SESSION['admin'])) {

@@ -7,19 +7,8 @@ if(!isset($_SESSION['admin'])){
     exit();
 }
 
-$servername = "localhost";
-$username = "root";
-$password = "123456";
-$database = "bienes_plandes2a";
-
-// Crear Conexión
-$conn = new mysqli($servername, $username, $password, $database);
-$conn->set_charset("utf8");
-
-// Verificar conexión
-if ($conn->connect_error) {
-    die("Conexión Fallida: " . $conn->connect_error);
-} 
+require_once __DIR__ . '/config/db.php';
+$conn = getDBConnection();
 
 $mensaje = "";
 $responsables = [];

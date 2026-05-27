@@ -26,21 +26,8 @@ if (!isset($_SESSION['admin'])) {
 
 // Credenciales de conexión a MySQL/MariaDB
 // Estas deben coincidir con la configuración del servidor Debian 8
-$servername = "localhost";    // Servidor de base de datos (local)
-$username = "root";           // Usuario de MySQL por defecto
-$password = "123456";         // Contraseña del usuario (según configuración original)
-$database = "bienes_plandes2a"; // Nombre de la base de datos (del archivo SQL)
-
-// Crear Conexión usando mysqli (compatible con Debian 8 / PHP 5.6+)
-// mysqli es la extensión recomendada para PHP 5.6 en adelante
-// Reemplaza a la antigua extensión mysql que fue depreciada
-$conn = new mysqli($servername, $username, $password, $database);
-
-// Verificar conexión
-// Si hay error en la conexión, mostrar mensaje y detener ejecución
-if ($conn->connect_error) {
-    die("Conexión Fallida: " . $conn->connect_error);
-}
+require_once __DIR__ . '/config/db.php';
+$conn = getDBConnection();
 
 // ============================================================================
 // LÓGICA DE EXPORTACIÓN A EXCEL

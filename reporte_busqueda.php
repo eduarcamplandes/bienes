@@ -15,17 +15,8 @@ if (!isset($_SESSION['admin'])) {
 // ============================================================================
 // CONFIGURACIÓN DE LA BASE DE DATOS
 // ============================================================================
-$servername = "localhost";
-$username = "root";
-$password = "123456";
-$database = "bienes_plandes2a";
-
-$conn = new mysqli($servername, $username, $password, $database);
-$conn->set_charset("utf8");
-
-if ($conn->connect_error) {
-    die("Conexión Fallida: " . $conn->connect_error);
-}
+require_once __DIR__ . '/config/db.php';
+$conn = getDBConnection();
 
 // Lista de descripciones genéricas para traducir el valor al nombre legible en el Excel
 $lista_descripciones = [

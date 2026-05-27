@@ -1,18 +1,8 @@
 <?php
 session_start(); // La sesión debe iniciarse AL PRINCIPIO
 
-$servername = "localhost";
-$username = "root";
-$password = "123456";
-$database = "bienes_plandes2a";
-
-// Crear Conexión
-$conn = new mysqli($servername, $username, $password, $database);
-
-// Verificar conexión
-if ($conn->connect_error) {
-    die("Conexión Fallida: " . $conn->connect_error);
-}
+require_once __DIR__ . '/config/db.php';
+$conn = getDBConnection();
 
 // Función para verificar contraseña en cualquier formato (MD5 o password_hash)
 function verificarContrasena($password, $hashAlmacenado) {
